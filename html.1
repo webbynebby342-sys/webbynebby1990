@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ABDILLAHI Solar Limited - Solar Panel Installers</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body { font-family: 'Poppins', sans-serif; color: #333; line-height: 1.6; }
+        img { max-width: 100%; height: auto; display: block; }
+        a { text-decoration: none; color: inherit; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+
+        /* Colors */
+        :root {
+            --gold: #D4A853;
+            --navy: #0A1628;
+            --navy-light: #142238;
+            --white: #fff;
+            --gray: #f5f5f5;
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-block;
+            padding: 14px 28px;
+            font-weight: 600;
+            border-radius: 50px;
+            cursor: pointer;
+            border: none;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .btn-gold { background: var(--gold); color: var(--navy); }
+        .btn-gold:hover { background: #c49a47; }
+        .btn-outline { background: transparent; border: 2px solid var(--gold); color: var(--white); }
+        .btn-outline:hover { background: var(--gold); color: var(--navy); }
+
+        /* Header */
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: var(--navy);
+            padding: 15px 0;
+            z-index: 100;
+        }
+        .header-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--white);
+        }
+        .logo span { color: var(--gold); }
+        .nav { display: flex; gap: 30px; }
+        .nav a { color: #ccc; font-size: 14px; }
+        .nav a:hover { color: var(--white); }
+        .header-btn { display: flex; align-items: center; gap: 15px; }
+        .phone { color: var(--white); font-weight: 600; font-size: 14px; }
+
+        @media (max-width: 768px) {
+            .nav, .header-btn .btn { display: none; }
+        }
+
+        /* Hero */
+        .hero {
+            background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);
+            padding: 140px 0 80px;
+            color: var(--white);
+        }
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: center;
+        }
+        .hero h1 {
+            font-size: 42px;
+            line-height: 1.2;
+            margin-bottom: 20px;
+        }
+        .hero h1 span { color: var(--gold); }
+        .hero p {
+            color: #aaa;
+            font-size: 16px;
+            margin-bottom: 30px;
+        }
+        .hero-btns { display: flex; gap: 15px; flex-wrap: wrap; }
+        .hero-img {
+            border-radius: 16px;
+            overflow: hidden;
+        }
+        .hero-img img {
+            width: 100%;
+            height: 350px;
+            object-fit: cover;
+        }
+        .hero-stats {
+            display: flex;
+            gap: 40px;
+            margin-top: 50px;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+        .stat-num { font-size: 36px; font-weight: 700; color: var(--gold); }
+        .stat-label { font-size: 13px; color: #888; }
+
+        @media (max-width: 768px) {
+            .hero-grid { grid-template-columns: 1fr; text-align: center; }
+            .hero h1 { font-size: 32px; }
+            .hero-btns { justify-content: center; }
+            .hero-stats { justify-content: center; flex-wrap: wrap; gap: 30px; }
+            .hero-img { order: -1; }
+        }
+
+        /* Quote Section */
+        .quote-section {
+            padding: 80px 0;
+            background: var(--gray);
+        }
+        .quote-card {
+            background: var(--white);
+            border-radius: 16px;
+            padding: 40px;
+            max-width: 600px;
+            margin: 0 auto;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+        .quote-card h2 {
+            text-align: center;
+            margin-bottom: 30px;
+            color: var(--navy);
+        }
+        .form-group { margin-bottom: 20px; }
+        .form-label { display: block; font-weight: 500; margin-bottom: 6px; color: var(--navy); }
+        .form-input, .form-select, .form-textarea {
+            width: 100%;
+            padding: 14px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 15px;
+        }
+        .form-input:focus, .form-select:focus, .form-textarea:focus {
+            outline: none;
+            border-color: var(--gold);
+        }
+        .form-textarea { min-height: 100px; resize: vertical; }
+        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+        @media (max-width: 500px) { .form-row { grid-template-columns: 1fr; } }
+        .form-submit { width: 100%; margin-top: 10px; }
+
+        /* Section Styles */
+        .section { padding: 80px 0; }
+        .section-dark { background: var(--navy); color: var(--white); }
+        .section-gray { background: var(--gray); }
+        .section-header { text-align: center; margin-bottom: 50px; }
+        .section-label { color: var(--gold); font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 10px; }
+        .section-title { font-size: 36px; color: var(--navy); }
+        .section-dark .section-title { color: var(--white); }
+
+        /* Why Us Cards */
+        .cards-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 25px; }
+        @media (max-width: 768px) { .cards-grid { grid-template-columns: 1fr; } }
+        .card {
+            background: var(--white);
+            border-radius: 16px;
+            padding: 30px;
+            text-align: center;
+            border: 2px solid transparent;
+            transition: 0.3s;
+        }
+        .card:hover { border-color: var(--gold); transform: translateY(-5px); }
+        .card-icon {
+            width: 60px;
+            height: 60px;
+            background: var(--gold);
+            border-radius: 12px;
+            margin: 0 auto 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .card-icon svg { width: 30px; height: 30px; fill: var(--navy); }
+        .card h3 { font-size: 18px; color: var(--navy); margin-bottom: 10px; }
+        .card p { color: #666; font-size: 14px; }
+
+        /* Services */
+        .services-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 25px; }
+        @media (max-width: 768px) { .services-grid { grid-template-columns: 1fr; } }
+        .service-card {
+            background: var(--navy-light);
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid rgba(212,168,83,0.2);
+        }
+        .service-card:hover { border-color: var(--gold); }
+        .service-img { height: 200px; overflow: hidden; }
+        .service-img img { width: 100%; height: 100%; object-fit: cover; }
+        .service-content { padding: 25px; }
+        .service-content h3 { color: var(--white); margin-bottom: 10px; }
+        .service-content p { color: #aaa; font-size: 14px; }
+
+        /* Benefits */
+        .benefits-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+        @media (max-width: 900px) { .benefits-grid { grid-template-columns: repeat(2, 1fr); } }
+        @media (max-width: 500px) { .benefits-grid { grid-template-columns: 1fr; } }
+        .benefit {
+            background: var(--white);
+            border-radius: 16px;
+            padding: 30px 20px;
+            text-align: center;
+        }
+        .benefit-icon {
+            width: 60px;
+            height: 60px;
+            background: rgba(212,168,83,0.15);
+            border-radius: 50%;
+            margin: 0 auto 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .benefit-icon svg { width: 28px; height: 28px; fill: var(--gold); }
+        .benefit h4 { font-size: 16px; color: var(--navy); margin-bottom: 8px; }
+        .benefit p { color: #666; font-size: 13px; }
+
+        /* Gallery */
+        .gallery-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; }
+        @media (max-width: 768px) { .gallery-grid { grid-template-columns: repeat(2, 1fr); } }
+        .gallery-item { border-radius: 12px; overflow: hidden; aspect-ratio: 4/3; }
+        .gallery-item img { width: 100%; height: 100%; object-fit: cover; }
+
+        /* Testimonials */
+        .testimonials-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 25px; }
+        @media (max-width: 900px) { .testimonials-grid { grid-template-columns: 1fr; } }
+        .testimonial {
+            background: var(--navy-light);
+            border-radius: 16px;
+            padding: 30px;
+            border: 1px solid rgba(212,168,83,0.1);
+        }
+        .stars { color: var(--gold); font-size: 18px; margin-bottom: 15px; }
+        .testimonial p { color: #ccc; font-style: italic; margin-bottom: 20px; font-size: 14px; }
+        .testimonial-author { display: flex; align-items: center; gap: 12px; }
+        .author-avatar {
+            width: 40px;
+            height: 40px;
+            background: var(--gold);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            color: var(--navy);
+        }
+        .author-name { color: var(--white); font-weight: 600; }
+        .author-loc { color: #888; font-size: 13px; }
+
+        /* CTA */
+        .cta {
+            padding: 80px 0;
+            background: var(--gold);
+            text-align: center;
+        }
+        .cta h2 { font-size: 36px; color: var(--navy); margin-bottom: 15px; }
+        .cta p { color: var(--navy); opacity: 0.8; margin-bottom: 30px; }
+        .cta .btn { background: var(--navy); color: var(--white); }
+        .cta-phone { margin-top: 20px; font-size: 22px; font-weight: 700; color: var(--navy); }
+
+        /* Footer */
+        .footer {
+            background: var(--navy);
+            padding: 60px 0 30px;
+            color: #aaa;
+        }
+        .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1.5fr; gap: 40px; margin-bottom: 40px; }
+        @media (max-width: 768px) { .footer-grid { grid-template-columns: 1fr 1fr; } }
+        @media (max-width: 500px) { .footer-grid { grid-template-columns: 1fr; } }
+        .footer-brand p { margin-top: 15px; font-size: 14px; }
+        .footer h4 { color: var(--white); font-size: 16px; margin-bottom: 20px; }
+        .footer ul { list-style: none; }
+        .footer ul li { margin-bottom: 10px; }
+        .footer ul a { color: #888; font-size: 14px; }
+        .footer ul a:hover { color: var(--gold); }
+        .contact-item { margin-bottom: 15px; font-size: 14px; }
+        .contact-item strong { color: var(--white); display: block; }
+        .footer-bottom {
+            padding-top: 30px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            text-align: center;
+            font-size: 13px;
+        }
+    </style>
+</head>
+<body>
+
+<!-- Header -->
+<header class="header">
+    <div class="container">
+        <div class="header-inner">
+            <a href="#" class="logo">ABDILLAHI <span>Solar</span></a>
+            <nav class="nav">
+                <a href="#services">Services</a>
+                <a href="#why-us">Why Us</a>
+                <a href="#gallery">Our Work</a>
+                <a href="#reviews">Reviews</a>
+            </nav>
+            <div class="header-btn">
+                <a href="tel:01164420342" class="phone">📞 01164420342</a>
+                <a href="#quote" class="btn btn-gold">Get Quote</a>
+            </div>
+        </div>
+    </div>
+</header>
+
+<!-- Hero -->
+<section class="hero">
+    <div class="container">
+        <div class="hero-grid">
+            <div>
+                <h1>Professional <span>Solar Panel</span> Installers</h1>
+                <p>Cut your electricity bills by up to 70% with expert solar installations. Helping UK homes go green and save money.</p>
+                <div class="hero-btns">
+                    <a href="#quote" class="btn btn-gold">Get Free Quote</a>
+                    <a href="#services" class="btn btn-outline">Our Services</a>
+                </div>
+                <div class="hero-stats">
+                    <div>
+                        <div class="stat-num">500+</div>
+                        <div class="stat-label">Installations</div>
+                    </div>
+                    <div>
+                        <div class="stat-num">70%</div>
+                        <div class="stat-label">Bill Savings</div>
+                    </div>
+                    <div>
+                        <div class="stat-num">25yr</div>
+                        <div class="stat-label">Warranty</div>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-img">
+                <img src="https://images.unsplash.com/photo-1509391366360-2e959784a276?w=600&q=70" alt="Solar panels" loading="lazy">
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Quote Form -->
+<section class="quote-section" id="quote">
+    <div class="container">
+        <div class="quote-card">
+            <h2>Get Your Free Quote</h2>
+            <form id="quoteForm">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label">First Name</label>
+                        <input type="text" class="form-input" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Last Name</label>
+                        <input type="text" class="form-input" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label">Email</label>
+                        <input type="email" class="form-input" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Phone</label>
+                        <input type="tel" class="form-input" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Postcode</label>
+                    <input type="text" class="form-input" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Interested In</label>
+                    <select class="form-select" required>
+                        <option value="">Select...</option>
+                        <option>Solar Panels</option>
+                        <option>Battery Storage</option>
+                        <option>Solar + Battery</option>
+                        <option>EV Charger</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Message (optional)</label>
+                    <textarea class="form-textarea" placeholder="Tell us about your property..."></textarea>
+                </div>
+                <button type="submit" class="btn btn-gold form-submit">Get My Free Quote</button>
+            </form>
+        </div>
+    </div>
+</section>
+
+<!-- Why Us -->
+<section class="section" id="why-us">
+    <div class="container">
+        <div class="section-header">
+            <div class="section-label">Why Choose Us</div>
+            <h2 class="section-title">Why ABDILLAHI Solar?</h2>
+        </div>
+        <div class="cards-grid">
+            <div class="card">
+                <div class="card-icon">
+                    <svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-2 16l-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9l-8 8z"/></svg>
+                </div>
+                <h3>Quality Guaranteed</h3>
+                <p>Premium tier-1 panels with comprehensive warranties and expert installation.</p>
+            </div>
+            <div class="card">
+                <div class="card-icon">
+                    <svg viewBox="0 0 24 24"><path d="M11.8 10.9c-2.27-.59-3-1.2-3-2.15 0-1.09 1.01-1.85 2.7-1.85 1.78 0 2.44.85 2.5 2.1h2.21c-.07-1.72-1.12-3.3-3.21-3.81V3h-3v2.16c-1.94.42-3.5 1.68-3.5 3.61 0 2.31 1.91 3.46 4.7 4.13 2.5.6 3 1.48 3 2.41 0 .69-.49 1.79-2.7 1.79-2.06 0-2.87-.92-2.98-2.1h-2.2c.12 2.19 1.76 3.42 3.68 3.83V21h3v-2.15c1.95-.37 3.5-1.5 3.5-3.55 0-2.84-2.43-3.81-4.7-4.4z"/></svg>
+                </div>
+                <h3>Best Prices</h3>
+                <p>Competitive pricing with flexible payment options. We'll beat any like-for-like quote.</p>
+            </div>
+            <div class="card">
+                <div class="card-icon">
+                    <svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/></svg>
+                </div>
+                <h3>Full Service</h3>
+                <p>From survey to handover, we handle everything - design, install, and aftercare.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Services -->
+<section class="section section-dark" id="services">
+    <div class="container">
+        <div class="section-header">
+            <div class="section-label">What We Offer</div>
+            <h2 class="section-title">Our Services</h2>
+        </div>
+        <div class="services-grid">
+            <div class="service-card">
+                <div class="service-img">
+                    <img src="https://images.unsplash.com/photo-1558449028-b53a39d100fc?w=500&q=70" alt="Solar panels" loading="lazy">
+                </div>
+                <div class="service-content">
+                    <h3>Solar Panels</h3>
+                    <p>High-efficiency panels designed to maximise energy generation for your home.</p>
+                </div>
+            </div>
+            <div class="service-card">
+                <div class="service-img">
+                    <img src="https://images.unsplash.com/photo-1620714223084-8fcacc6dfd8d?w=500&q=70" alt="Battery storage" loading="lazy">
+                </div>
+                <div class="service-content">
+                    <h3>Battery Storage</h3>
+                    <p>Store excess energy for use when the sun isn't shining. Reduce grid reliance.</p>
+                </div>
+            </div>
+            <div class="service-card">
+                <div class="service-img">
+                    <img src="https://images.unsplash.com/photo-1593941707882-a5bba14938c7?w=500&q=70" alt="EV charger" loading="lazy">
+                </div>
+                <div class="service-content">
+                    <h3>EV Chargers</h3>
+                    <p>Charge your electric vehicle at home with solar-generated electricity.</p>
+                </div>
+            </div>
+            <div class="service-card">
+                <div class="service-img">
+                    <img src="https://images.unsplash.com/photo-1508514177221-188b1cf16e9d?w=500&q=70" alt="Complete system" loading="lazy">
+                </div>
+                <div class="service-content">
+                    <h3>Complete Systems</h3>
+                    <p>Solar, battery, and EV charging combined for maximum energy independence.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Benefits -->
+<section class="section section-gray">
+    <div class="container">
+        <div class="section-header">
+            <div class="section-label">Benefits</div>
+            <h2 class="section-title">Why Go Solar?</h2>
+        </div>
+        <div class="benefits-grid">
+            <div class="benefit">
+                <div class="benefit-icon">
+                    <svg viewBox="0 0 24 24"><path d="M11.8 10.9c-2.27-.59-3-1.2-3-2.15 0-1.09 1.01-1.85 2.7-1.85 1.78 0 2.44.85 2.5 2.1h2.21c-.07-1.72-1.12-3.3-3.21-3.81V3h-3v2.16c-1.94.42-3.5 1.68-3.5 3.61 0 2.31 1.91 3.46 4.7 4.13 2.5.6 3 1.48 3 2.41 0 .69-.49 1.79-2.7 1.79-2.06 0-2.87-.92-2.98-2.1h-2.2c.12 2.19 1.76 3.42 3.68 3.83V21h3v-2.15c1.95-.37 3.5-1.5 3.5-3.55 0-2.84-2.43-3.81-4.7-4.4z"/></svg>
+                </div>
+                <h4>Save Money</h4>
+                <p>Cut bills by up to 70%</p>
+            </div>
+            <div class="benefit">
+                <div class="benefit-icon">
+                    <svg viewBox="0 0 24 24"><path d="M16.01 7L16 3h-2v4h-4V3H8v4h-.01C7 6.99 6 7.99 6 8.99v5.49L9.5 18v3h5v-3l3.5-3.51v-5.5c0-1-.99-1.99-1.99-1.99z"/></svg>
+                </div>
+                <h4>Energy Freedom</h4>
+                <p>Less reliance on grid</p>
+            </div>
+            <div class="benefit">
+                <div class="benefit-icon">
+                    <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/></svg>
+                </div>
+                <h4>Go Green</h4>
+                <p>Reduce carbon footprint</p>
+            </div>
+            <div class="benefit">
+                <div class="benefit-icon">
+                    <svg viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
+                </div>
+                <h4>Home Value</h4>
+                <p>Increase property value</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Gallery -->
+<section class="section" id="gallery">
+    <div class="container">
+        <div class="section-header">
+            <div class="section-label">Our Work</div>
+            <h2 class="section-title">Recent Installations</h2>
+        </div>
+        <div class="gallery-grid">
+            <div class="gallery-item"><img src="https://images.unsplash.com/photo-1509391366360-2e959784a276?w=400&q=60" alt="Installation 1" loading="lazy"></div>
+            <div class="gallery-item"><img src="https://images.unsplash.com/photo-1508514177221-188b1cf16e9d?w=400&q=60" alt="Installation 2" loading="lazy"></div>
+            <div class="gallery-item"><img src="https://images.unsplash.com/photo-1466611653911-95081537e5b7?w=400&q=60" alt="Installation 3" loading="lazy"></div>
+            <div class="gallery-item"><img src="https://images.unsplash.com/photo-1559302504-64aae6ca6b6d?w=400&q=60" alt="Installation 4" loading="lazy"></div>
+            <div class="gallery-item"><img src="https://images.unsplash.com/photo-1558449028-b53a39d100fc?w=400&q=60" alt="Installation 5" loading="lazy"></div>
+            <div class="gallery-item"><img src="https://images.unsplash.com/photo-1595437193398-f24279553f4f?w=400&q=60" alt="Installation 6" loading="lazy"></div>
+        </div>
+    </div>
+</section>
+
+<!-- Testimonials -->
+<section class="section section-dark" id="reviews">
+    <div class="container">
+        <div class="section-header">
+            <div class="section-label">Reviews</div>
+            <h2 class="section-title">What Customers Say</h2>
+        </div>
+        <div class="testimonials-grid">
+            <div class="testimonial">
+                <div class="stars">★★★★★</div>
+                <p>"Brilliant service from start to finish. Professional team, tidy work, and our bills have dropped massively. Highly recommend!"</p>
+                <div class="testimonial-author">
+                    <div class="author-avatar">JH</div>
+                    <div>
+                        <div class="author-name">James H.</div>
+                        <div class="author-loc">Leicester</div>
+                    </div>
+                </div>
+            </div>
+            <div class="testimonial">
+                <div class="stars">★★★★★</div>
+                <p>"Very impressed. Honest advice, no overselling, and installation completed in one day. Great value for money."</p>
+                <div class="testimonial-author">
+                    <div class="author-avatar">SM</div>
+                    <div>
+                        <div class="author-name">Sarah M.</div>
+                        <div class="author-loc">Nottingham</div>
+                    </div>
+                </div>
+            </div>
+            <div class="testimonial">
+                <div class="stars">★★★★★</div>
+                <p>"From quote to installation, everything was handled professionally. System working great and already seeing savings!"</p>
+                <div class="testimonial-author">
+                    <div class="author-avatar">DP</div>
+                    <div>
+                        <div class="author-name">David P.</div>
+                        <div class="author-loc">Derby</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA -->
+<section class="cta">
+    <div class="container">
+        <h2>Ready to Go Solar?</h2>
+        <p>Get your free no-obligation quote today</p>
+        <a href="#quote" class="btn">Get Free Quote</a>
+        <div class="cta-phone">📞 01164420342</div>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+    <div class="container">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <div class="logo">ABDILLAHI <span>Solar</span></div>
+                <p>Professional solar panel installers helping UK homes save money and go green.</p>
+            </div>
+            <div>
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="#services">Services</a></li>
+                    <li><a href="#why-us">Why Us</a></li>
+                    <li><a href="#gallery">Our Work</a></li>
+                    <li><a href="#quote">Get Quote</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4>Services</h4>
+                <ul>
+                    <li><a href="#services">Solar Panels</a></li>
+                    <li><a href="#services">Battery Storage</a></li>
+                    <li><a href="#services">EV Chargers</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4>Contact</h4>
+                <div class="contact-item">
+                    <strong>Phone</strong>
+                    01164420342
+                </div>
+                <div class="contact-item">
+                    <strong>Email</strong>
+                    Abdillahi-solar@mail.com
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            © 2025 ABDILLAHI Solar Limited. All rights reserved.
+        </div>
+    </div>
+</footer>
+
+<script>
+document.getElementById('quoteForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    alert('Thank you! We will contact you within 24 hours.');
+    this.reset();
+});
+</script>
+
+</body>
+</html>
